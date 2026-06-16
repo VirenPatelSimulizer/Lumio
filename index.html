@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- === SEO === -->
+  <title>Lumio — Bring it to light.</title>
+  <meta name="description" content="Learning &amp; development, accelerated by AI. Lumio helps international professionals find their voice and sharpen the skills that move careers." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- === Open Graph === -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Lumio — Bring it to light." />
+  <meta property="og:description" content="Learning &amp; development, accelerated by AI. Helping professionals find their voice." />
+  <meta property="og:url"         content="https://YOUR_GITHUB_USERNAME.github.io/lumio/" /><!-- REPLACE URL -->
+  <meta property="og:image"       content="og-image.png" /><!-- REPLACE: add a 1200×630 og-image.png -->
+  <meta property="og:site_name"   content="Lumio" />
+
+  <!-- === Twitter Card === -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Lumio — Bring it to light." />
+  <meta name="twitter:description" content="Learning &amp; development, accelerated by AI." />
+  <meta name="twitter:image"       content="og-image.png" /><!-- REPLACE: same image -->
+
+  <!-- === Favicon (inline SVG data URI — replace with a real .ico later) === -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23121316'/><ellipse cx='16' cy='13' rx='5' ry='7' fill='%23E8B04B' opacity='.9'/><rect x='13' y='20' width='6' height='3' rx='1.5' fill='%23E8B04B' opacity='.6'/></svg>" />
+
+  <!-- === Google Fonts === -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER / NAV
+     ============================================================ -->
+<header class="site-header" role="banner">
+  <div class="container">
+    <nav class="nav" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a href="#hero" class="logo" aria-label="Lumio — home">
+        <!-- Lamp / flame SVG mark -->
+        <svg width="28" height="34" viewBox="0 0 28 34" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="flame-grad" x1="14" y1="0" x2="14" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#F4C76A"/>
+              <stop offset="100%" stop-color="#E8836B"/>
+            </linearGradient>
+            <filter id="glow-sm">
+              <feGaussianBlur stdDeviation="1.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Lamp body -->
+          <ellipse cx="14" cy="13" rx="7" ry="9" fill="url(#flame-grad)" filter="url(#glow-sm)" opacity="0.9"/>
+          <!-- Glow ring -->
+          <ellipse cx="14" cy="13" rx="10" ry="12" fill="url(#flame-grad)" opacity="0.12"/>
+          <!-- Base -->
+          <rect x="11" y="21" width="6" height="4" rx="2" fill="#E8B04B" opacity="0.7"/>
+          <rect x="9"  y="25" width="10" height="2.5" rx="1.25" fill="#E8B04B" opacity="0.5"/>
+          <!-- Stand -->
+          <rect x="12.5" y="27.5" width="3" height="6" rx="1.5" fill="#E8B04B" opacity="0.4"/>
+        </svg>
+        <span class="logo__wordmark">lu<span>mio</span></span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav__links" role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#product">Tools</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <div class="nav__cta">
+        <a href="#contact" class="btn btn--primary">Get in touch</a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile nav overlay -->
+<nav id="mobile-menu" class="nav__mobile" aria-label="Mobile navigation">
+  <a href="#services">Services</a>
+  <a href="#product">Tools</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn--primary" style="margin-top:1rem">Get in touch</a>
+</nav>
+
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero" class="hero" aria-label="Hero">
+
+  <!-- Atmospheric glow -->
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__content">
+
+    <!-- Lamp / light motif -->
+    <div class="hero__lamp" aria-hidden="true">
+      <svg width="64" height="78" viewBox="0 0 64 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hero-flame" x1="32" y1="0" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#F4C76A"/>
+            <stop offset="100%" stop-color="#E8836B"/>
+          </linearGradient>
+          <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="#E8B04B" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#E8B04B" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="hero-blur">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Outer glow halo -->
+        <ellipse cx="32" cy="28" rx="30" ry="30" fill="url(#hero-glow)"/>
+        <!-- Lamp body -->
+        <ellipse cx="32" cy="26" rx="14" ry="18" fill="url(#hero-flame)" filter="url(#hero-blur)" opacity="0.95"/>
+        <!-- Base collar -->
+        <rect x="24" y="42" width="16" height="7" rx="3.5" fill="#E8B04B" opacity="0.7"/>
+        <rect x="20" y="48" width="24" height="5"  rx="2.5" fill="#E8B04B" opacity="0.5"/>
+        <!-- Stand -->
+        <rect x="29" y="53" width="6" height="14"  rx="3"   fill="#E8B04B" opacity="0.4"/>
+        <rect x="22" y="67" width="20" height="4"  rx="2"   fill="#E8B04B" opacity="0.3"/>
+        <!-- Light rays -->
+        <line x1="32" y1="5" x2="32" y2="0" stroke="#F4C76A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        <line x1="14" y1="12" x2="10" y2="8" stroke="#F4C76A" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+        <line x1="50" y1="12" x2="54" y2="8" stroke="#F4C76A" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow">Learning &amp; Development · AI-Powered</p>
+
+    <h1>Bring it <em>to light.</em></h1>
+
+    <p class="hero__sub">
+      Learning &amp; development, accelerated by AI — helping professionals
+      find their voice and sharpen the skills that move careers.
+    </p>
+
+    <div class="hero__ctas">
+      <a href="#contact" class="btn btn--primary">Request a demo</a>
+      <a href="#services" class="btn btn--secondary">See what we do</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="hero__scroll" aria-hidden="true">
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+      <rect x="1" y="1" width="14" height="22" rx="7" stroke="white" stroke-width="1.5" opacity="0.5"/>
+      <circle cx="8" cy="7" r="2.5" fill="white" opacity="0.6">
+        <animate attributeName="cy" values="7;14;7" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0.1;0.6" dur="1.8s" repeatCount="indefinite"/>
+      </circle>
+    </svg>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SERVICES / WHAT WE DO
+     ============================================================ -->
+<section id="services" class="section" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">What we do</p>
+      <h2 id="services-heading">Three ways we help teams grow</h2>
+      <p>We combine human expertise with AI capability to build learning programmes that actually stick — personalised, practical, and measurable.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Card 1 -->
+      <div class="service-card reveal reveal--delay-1">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3>Learning &amp; Development</h3>
+        <p>Tailored L&amp;D programmes and coaching for international teams. We design structured learning journeys that connect to real work, not just workshops that fade.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card reveal reveal--delay-2">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3>AI-Powered Tools</h3>
+        <p>Software that adapts to each learner. Our tools personalise coaching using a professional's own context — so every insight is specific, not generic.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card reveal reveal--delay-3">
+        <div class="service-card__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8B04B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h3>Consulting &amp; Automation</h3>
+        <p>We help L&amp;D and people teams design AI and automation into how they work — making learning continuous, not episodic, and scalable without sacrificing quality.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     PRODUCT SPOTLIGHT — AI Communication Coach
+     ============================================================ -->
+<section id="product" class="section spotlight" aria-labelledby="product-heading">
+  <div class="container">
+    <div class="spotlight__inner">
+
+      <!-- Text side -->
+      <div class="spotlight__text reveal">
+        <div class="spotlight__badge" aria-label="Early access coming soon">Early access coming soon</div>
+        <p class="eyebrow">Featured tool</p>
+        <h2 id="product-heading">Your AI English communication coach</h2>
+        <p>
+          Most communication training is generic. Ours isn't. Our AI coach learns
+          from a professional's own real writing — their emails, reports, and messages —
+          and uses that to deliver coaching that's personal, practical, and immediately useful.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step__num" aria-hidden="true">1</div>
+            <div class="step__body">
+              <h4>Connect your context</h4>
+              <p>Share samples of your real professional writing. The AI learns your style, goals, and gaps.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num" aria-hidden="true">2</div>
+            <div class="step__body">
+              <h4>Get personalised coaching</h4>
+              <p>Receive specific, actionable feedback — not a grammar check, but insight into how you come across and how to improve it.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num" aria-hidden="true">3</div>
+            <div class="step__body">
+              <h4>Communicate with confidence</h4>
+              <p>Apply the coaching in your daily work. Progress compounds. You own your growth.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-lg);">
+          <a href="#contact" class="btn btn--outline">Join the early access list</a>
+        </div>
+      </div>
+
+      <!-- Visual side — stylised product UI placeholder -->
+      <div class="spotlight__visual reveal reveal--delay-2" aria-hidden="true">
+        <div class="spotlight__screen">
+          <div class="screen__bar screen__bar--gold"></div>
+          <div style="height:var(--space-sm)"></div>
+          <div class="screen__bubble screen__bubble--ai">
+            "Your closing paragraph is strong — but the opening buries your main point. Here's a cleaner version…"
+          </div>
+          <div class="screen__bubble screen__bubble--user">
+            Can you help me make this proposal sound more confident?
+          </div>
+          <div class="screen__bubble screen__bubble--ai">
+            "Absolutely. I've noticed you tend to hedge early on. Let's look at your last three emails…"
+          </div>
+          <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+            <div class="screen__bar screen__bar--wide"></div>
+            <div class="screen__bar screen__bar--mid"></div>
+            <div class="screen__bar screen__bar--short"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHY LUMIO — VALUE PROPS
+     ============================================================ -->
+<section id="why" class="section section--mid" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">Why Lumio</p>
+      <h2 id="why-heading">Built differently, by design</h2>
+    </div>
+
+    <div class="values-grid">
+
+      <div class="value-block reveal reveal--delay-1">
+        <div class="value-block__icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#E8B04B" fill-opacity="0.12"/>
+            <path d="M20 10c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10-4.48-10-10-10zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14.2a7.2 7.2 0 0 1-6-3.22c.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08a7.2 7.2 0 0 1-6 3.22z" fill="#E8B04B"/>
+          </svg>
+        </div>
+        <h3>Personalised, not one-size-fits-all</h3>
+        <p>Every learner gets coaching calibrated to their actual work, their actual voice, and their actual gaps.</p>
+      </div>
+
+      <div class="value-block reveal reveal--delay-2">
+        <div class="value-block__icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#E8B04B" fill-opacity="0.12"/>
+            <path d="M20 12l-8 4v6c0 5.25 3.41 10.15 8 11.31C24.59 32.15 28 27.25 28 22v-6l-8-4z" fill="none" stroke="#E8B04B" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M17 20l2 2 4-4" stroke="#E8B04B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Built for non-native professionals</h3>
+        <p>Designed from the ground up for talented people working in a language that's not their first — where small language gaps can mask big potential.</p>
+      </div>
+
+      <div class="value-block reveal reveal--delay-3">
+        <div class="value-block__icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#E8B04B" fill-opacity="0.12"/>
+            <circle cx="20" cy="20" r="5" stroke="#E8B04B" stroke-width="1.8"/>
+            <path d="M20 10V8M20 32v-2M10 20H8M32 20h-2M13.2 13.2l-1.4-1.4M28.2 28.2l-1.4-1.4M26.8 13.2l1.4-1.4M11.8 28.2l1.4-1.4" stroke="#E8B04B" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Human coaching + AI scale</h3>
+        <p>We pair the depth and warmth of human mentorship with the reach and speed of AI — so quality doesn't get traded for scale.</p>
+      </div>
+
+      <div class="value-block reveal reveal--delay-4">
+        <div class="value-block__icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#E8B04B" fill-opacity="0.12"/>
+            <polyline points="10,28 16,20 21,24 28,14" stroke="#E8B04B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="28" cy="14" r="2" fill="#E8B04B"/>
+          </svg>
+        </div>
+        <h3>Measurable progress</h3>
+        <p>Learning that can't be measured can't be managed. We make growth visible — for learners, managers, and L&amp;D teams alike.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ABOUT — FOUNDER-LED
+     ============================================================ -->
+<section id="about" class="section" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">About</p>
+      <h2 id="about-heading">Founder-led, belief-driven</h2>
+    </div>
+
+    <div class="about__inner">
+
+      <!-- Portrait placeholder -->
+      <div class="about__portrait reveal" aria-label="Founder portrait placeholder">
+        <div class="about__portrait-ring" aria-hidden="true"></div>
+      </div>
+
+      <!-- Text -->
+      <div class="about__text reveal reveal--delay-1">
+        <p>
+          Lumio was built on a simple belief: the right support brings out what's already
+          in people. The name says it plainly — a lamp doesn't create the light; it reveals it.
+        </p>
+        <p>
+          We work with international companies in Europe who have talented professionals
+          whose skills aren't always visible through the language they're working in.
+          We're here to change that — with programmes and tools that are warm, intelligent,
+          and deeply practical.
+        </p>
+        <p>
+          <!--
+            PLACEHOLDER: Replace the paragraph below with the founder's actual bio.
+            Keep it first-person, warm, and brief (3–4 sentences max).
+          -->
+          Lumio is founder-led with a small, focused team passionate about learning,
+          language, and the technology that can make both more human — not less.
+        </p>
+        <!--
+          PLACEHOLDER: Replace [Founder Name] and [Founder Title] with real details.
+        -->
+        <p class="about__founder">
+          Deepika Kanojia <span>· Founder, Lumio</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TESTIMONIALS / SOCIAL PROOF
+     PLACEHOLDER SECTION — replace cards with real quotes before launch.
+     ============================================================ -->
+<section id="testimonials" class="section section--mid" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="eyebrow">What people say</p>
+      <h2 id="testimonials-heading">Professionals. Teams. Results.</h2>
+    </div>
+
+    <!-- NOTE: These are placeholder testimonials. Replace before publishing. -->
+    <div class="testimonials-grid">
+
+      <!-- Placeholder card 1 -->
+      <div class="testimonial-card reveal reveal--delay-1">
+        <div class="testimonial-card__quote" aria-hidden="true">"</div>
+        <!--
+          PLACEHOLDER: Replace with a real quote.
+          Example structure below — keep it concise (2–3 sentences max).
+        -->
+        <p>[Placeholder testimonial. Replace with a real quote from a client or early user. Focus on a specific outcome: confidence, promotion, communication shift.]</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar" aria-hidden="true"></div>
+          <div class="testimonial-card__meta">
+            <strong>[Name, Title]</strong><!-- REPLACE -->
+            <span>[Company / Country]</span><!-- REPLACE -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Placeholder card 2 -->
+      <div class="testimonial-card reveal reveal--delay-2">
+        <div class="testimonial-card__quote" aria-hidden="true">"</div>
+        <p>[Placeholder testimonial. Replace with a real quote. Ideal: a people manager or L&amp;D lead talking about team-level impact.]</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar" aria-hidden="true"></div>
+          <div class="testimonial-card__meta">
+            <strong>[Name, Title]</strong><!-- REPLACE -->
+            <span>[Company / Country]</span><!-- REPLACE -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Placeholder card 3 -->
+      <div class="testimonial-card reveal reveal--delay-3">
+        <div class="testimonial-card__quote" aria-hidden="true">"</div>
+        <p>[Placeholder testimonial. Replace with a real quote. Ideal: a founder or executive on strategic L&amp;D value or ROI.]</p>
+        <div class="testimonial-card__author">
+          <div class="testimonial-card__avatar" aria-hidden="true"></div>
+          <div class="testimonial-card__meta">
+            <strong>[Name, Title]</strong><!-- REPLACE -->
+            <span>[Company / Country]</span><!-- REPLACE -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONTACT / CTA
+     ============================================================ -->
+<section id="contact" class="section contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact__inner">
+
+      <!-- Left: text -->
+      <div class="contact__text reveal">
+        <p class="eyebrow">Get in touch</p>
+        <h2 id="contact-heading">Let's talk about your team</h2>
+        <p>
+          Whether you're an L&amp;D lead exploring what AI can do for your organisation,
+          a people manager who wants something better for your team, or a founder thinking
+          about how your people grow — we'd love to hear from you.
+        </p>
+        <p class="contact__alt">
+          Prefer email?
+          <!-- REPLACE: Change to your real email address -->
+          <a href="mailto:hello@lumio.example">hello@lumio.example</a>
+        </p>
+      </div>
+
+      <!-- Right: form -->
+      <div class="reveal reveal--delay-2">
+        <!--
+          CONTACT FORM — powered by Formspree.
+          SETUP: Go to https://formspree.io, create a free account, create a new form,
+          and paste your form ID below in place of YOUR_ID.
+          The JS in script.js will read the action attribute and handle submission.
+          The mailto fallback above fires if JS fails or the ID is not set.
+        -->
+        <form
+          class="contact-form"
+          method="POST"
+          action="https://formspree.io/f/YOUR_ID"
+          novalidate
+          aria-label="Contact form"
+        >
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Your company" autocomplete="organization" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your team and what you're looking for…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary" style="align-self:flex-start">
+            Send message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Success message shown after form submission -->
+        <div class="form-success" role="status" aria-live="polite">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="margin:0 auto 1rem">
+            <circle cx="24" cy="24" r="22" stroke="#E8B04B" stroke-width="2" opacity="0.4"/>
+            <path d="M15 24l6 6 12-12" stroke="#E8B04B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p style="font-size:1.1rem; font-weight:600; color: var(--color-gold-light);">Message sent — thank you.</p>
+          <p style="font-size:0.9rem; margin-top:0.5rem; color: var(--color-text-light-2);">We'll be in touch shortly.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     Working name — Lumio is not final; update when brand is confirmed.
+     ============================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__inner">
+
+      <!-- Brand col -->
+      <div class="footer__brand">
+        <a href="#hero" class="logo" aria-label="Lumio — back to top">
+          <svg width="22" height="28" viewBox="0 0 28 34" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="foot-flame" x1="14" y1="0" x2="14" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%"  stop-color="#F4C76A"/>
+                <stop offset="100%" stop-color="#E8836B"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="14" cy="13" rx="7" ry="9" fill="url(#foot-flame)" opacity="0.8"/>
+            <rect x="11" y="21" width="6" height="4" rx="2" fill="#E8B04B" opacity="0.6"/>
+            <rect x="9"  y="25" width="10" height="2.5" rx="1.25" fill="#E8B04B" opacity="0.4"/>
+            <rect x="12.5" y="27.5" width="3" height="6" rx="1.5" fill="#E8B04B" opacity="0.35"/>
+          </svg>
+          <span class="logo__wordmark" style="font-size:1.2rem">lu<span>mio</span></span>
+        </a>
+        <p>Learning &amp; development, accelerated by AI.</p>
+      </div>
+
+      <!-- Company col -->
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#product">Tools</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services col -->
+      <div class="footer__col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">L&amp;D Programmes</a></li>
+          <li><a href="#services">AI Tools</a></li>
+          <li><a href="#services">Consulting</a></li>
+          <li><a href="#product">Early Access</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect col -->
+      <div class="footer__col">
+        <h4>Connect</h4>
+        <ul>
+          <!-- REPLACE: Add real social and email links -->
+          <li><a href="mailto:hello@lumio.example">hello@lumio.example</a></li>
+          <li>
+            <a href="#" aria-label="Lumio on LinkedIn"><!-- REPLACE href with real LinkedIn URL -->
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <span>&copy; 2026 Lumio. All rights reserved.</span>
+
+      <!-- Social icons -->
+      <div class="footer__social">
+        <!-- REPLACE: Swap # for real social URLs -->
+        <a href="#" aria-label="Lumio on LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Lumio on X / Twitter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
