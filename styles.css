@@ -1280,10 +1280,140 @@ p { color: inherit; }
 }
 
 /* ============================================================
-   RESPONSIVE TWEAKS
+   MOBILE-FIRST RESPONSIVE
+   Breakpoints:
+     820px  — nav collapses (handled above)
+     768px  — tablet portrait
+     640px  — large phone / portrait tablet
+     480px  — standard phone
+     360px  — small phone (iPhone SE etc.)
    ============================================================ */
 
+/* ── 768px: Tablet portrait ── */
+@media (max-width: 768px) {
+  /* Theme toggle: slightly more compact */
+  .theme-toggle { padding: 4px 8px; gap: 4px; }
+  .theme-toggle__dot { width: 10px; height: 10px; }
+
+  /* Spotlight gap */
+  .spotlight__inner { gap: var(--space-lg); }
+
+  /* Values 2-col on tablet */
+  .values-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Testimonials 2-col on tablet */
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── 640px: Phone / portrait ── */
 @media (max-width: 640px) {
-  .section { padding: var(--space-xl) 0; }
-  .hero__ctas { flex-direction: column; align-items: center; }
+  /* Tighten section vertical padding */
+  .section { padding: 3.5rem 0; }
+  .section--mid { padding: 3rem 0; }
+
+  /* Container side padding tighter */
+  .container { padding: 0 1.1rem; }
+
+  /* Hero: smaller lamp, tighter content */
+  .hero__lamp svg { width: 48px; height: 58px; }
+  .hero__content  { padding: 2rem 1.25rem; }
+  .hero__sub      { font-size: 1rem; }
+
+  /* Hero CTAs: stack, stretch to same width */
+  .hero__ctas {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero__ctas .btn { justify-content: center; }
+
+  /* Hide scroll indicator on phones — not needed */
+  .hero__scroll { display: none; }
+
+  /* Section headers */
+  .section-header { margin-bottom: 2.5rem; }
+
+  /* Services: force single column */
+  .services-grid { grid-template-columns: 1fr; }
+
+  /* Values: force single column */
+  .values-grid { grid-template-columns: 1fr; }
+
+  /* Testimonials: single column */
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Spotlight: reduce product screen height on portrait */
+  .spotlight__screen { max-height: 360px; overflow: hidden; }
+
+  /* About portrait smaller */
+  .about__portrait { width: 130px; height: 130px; }
+
+  /* Footer bottom: stack vertically */
+  .footer__bottom { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+}
+
+/* ── 480px: Standard phone ── */
+@media (max-width: 480px) {
+  /* Tighten spacing tokens for this breakpoint */
+  :root {
+    --space-2xl: 4rem;
+    --space-xl:  2.75rem;
+    --space-lg:  2rem;
+  }
+
+  .container { padding: 0 1rem; }
+
+  /* CRITICAL: Prevent iOS Safari from zooming into inputs on focus */
+  .form-group input,
+  .form-group textarea,
+  .form-group select { font-size: 16px; }
+
+  /* Touch targets: min 48px height on all tappable elements */
+  .btn { min-height: 48px; }
+
+  .nav__mobile a { padding: 0.4rem 0; }
+
+  /* Hero lamp even smaller */
+  .hero__lamp svg { width: 40px; height: 48px; }
+
+  /* Tighten card padding */
+  .service-card     { padding: var(--space-md) 1.1rem; }
+  .testimonial-card { padding: var(--space-md) 1.1rem; }
+
+  /* Contact: reduce gap */
+  .contact__inner { gap: var(--space-lg); }
+
+  /* Spotlight screen: hide decorative visual on small phones */
+  .spotlight__visual { display: none; }
+
+  /* Footer single column (already set at 480px above, redundancy is fine) */
+  .footer__inner { gap: var(--space-lg); }
+}
+
+/* ── 360px: Small phones (iPhone SE, Galaxy A series) ── */
+@media (max-width: 360px) {
+  .logo__wordmark { font-size: 1.2rem; }
+
+  /* Clamp can't go below its min — set explicit override for very small screens */
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.7rem; }
+
+  .container { padding: 0 0.875rem; }
+
+  .hero__content { padding: 1.5rem 0.875rem; }
+}
+
+/* ── Mobile nav font weight for sans-serif themes ──
+   Manrope 300 is too thin for large mobile nav links */
+[data-theme="teal"]  .nav__mobile a,
+[data-theme="ocean"] .nav__mobile a { font-weight: 500; }
+
+/* ── Landscape phone: hero not full-screen, scroll naturally ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: auto; padding: 6rem 0 4rem; }
+  .hero__lamp { display: none; }
+  .hero__scroll { display: none; }
 }
