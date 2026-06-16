@@ -59,6 +59,152 @@
 }
 
 /* ============================================================
+   TEAL THEME OVERRIDE
+   Applied by setting data-theme="teal" on <html>.
+   Every token below overrides the warm default above.
+   ============================================================ */
+
+[data-theme="teal"] {
+  --color-bg-dark:      #071E22;
+  --color-bg-dark-2:    #0B2D33;
+  --color-bg-light:     #FAFAF8;
+  --color-bg-light-2:   #EDF4F4;
+  --color-text-dark:    #1E293B;
+  --color-text-muted:   #486472;
+  --color-text-light:   #FFFFFF;
+  --color-text-light-2: #9ECDD4;
+  --color-gold:         #1B9AAA;
+  --color-gold-light:   #76C893;
+  --color-gold-pale:    #C4EDD6;
+  --color-rose:         #0F766E;
+  --color-border-light: #C8DFE2;
+  --color-border-dark:  rgba(27,154,170,0.18);
+  --gradient-flame:     linear-gradient(135deg, #1B9AAA 0%, #0F766E 100%);
+  --gradient-glow:      radial-gradient(ellipse at center, rgba(27,154,170,0.22) 0%, transparent 70%);
+  --font-heading:       'Manrope', system-ui, sans-serif;
+  --shadow-gold:        0 0 40px rgba(27,154,170,0.25);
+}
+
+/* Teal-specific hero glow */
+[data-theme="teal"] .hero__glow {
+  background: radial-gradient(ellipse at center,
+    rgba(27, 154, 170, 0.2) 0%,
+    rgba(15, 118, 110, 0.1) 45%,
+    transparent 70%);
+}
+
+/* Teal-specific glow pulse (replaces gold glow animation) */
+[data-theme="teal"] .hero__lamp {
+  animation-name: glow-pulse-teal;
+}
+
+@keyframes glow-pulse-teal {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(27,154,170,0.5)); }
+  50%       { filter: drop-shadow(0 0 28px rgba(27,154,170,0.85)); }
+}
+
+/* Teal heading weight — Manrope looks better slightly heavier than Fraunces */
+[data-theme="teal"] h1,
+[data-theme="teal"] h2,
+[data-theme="teal"] h3,
+[data-theme="teal"] h4 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* ============================================================
+   OCEAN TO SKY THEME OVERRIDE
+   Applied by setting data-theme="ocean" on <html>.
+   ============================================================ */
+
+[data-theme="ocean"] {
+  --color-bg-dark:      #0B2942;
+  --color-bg-dark-2:    #0B3D68;
+  --color-bg-light:     #F8FBFE;
+  --color-bg-light-2:   #EEF6FC;
+  --color-text-dark:    #102A43;
+  --color-text-muted:   #486581;
+  --color-text-light:   #FFFFFF;
+  --color-text-light-2: #AEEAF2;
+  --color-gold:         #1D74D8;
+  --color-gold-light:   #52C7D8;
+  --color-gold-pale:    #D9EAF7;
+  --color-rose:         #0F4C81;
+  --color-border-light: #D9EAF7;
+  --color-border-dark:  rgba(29,116,216,0.18);
+  --gradient-flame:     linear-gradient(135deg, #1D74D8 0%, #0F4C81 100%);
+  --gradient-glow:      radial-gradient(ellipse at center, rgba(82,199,216,0.22) 0%, transparent 70%);
+  --font-heading:       'Manrope', system-ui, sans-serif;
+  --shadow-gold:        0 0 40px rgba(29,116,216,0.25);
+}
+
+/* Ocean hero gets the full 4-stop gradient — the signature of this theme */
+[data-theme="ocean"] .hero {
+  background: linear-gradient(135deg, #0B2942 0%, #0F4C81 35%, #1D74D8 70%, #52C7D8 100%);
+}
+
+[data-theme="ocean"] .hero__glow {
+  background: radial-gradient(ellipse at center,
+    rgba(82, 199, 216, 0.25) 0%,
+    rgba(29, 116, 216, 0.12) 45%,
+    transparent 70%);
+}
+
+[data-theme="ocean"] .hero__lamp {
+  animation-name: glow-pulse-ocean;
+}
+
+@keyframes glow-pulse-ocean {
+  0%, 100% { filter: drop-shadow(0 0 12px rgba(82,199,216,0.5)); }
+  50%       { filter: drop-shadow(0 0 32px rgba(82,199,216,0.9)); }
+}
+
+[data-theme="ocean"] h1,
+[data-theme="ocean"] h2,
+[data-theme="ocean"] h3,
+[data-theme="ocean"] h4 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* CTA button: seafoam→sky so it reads bright, not ocean-dark */
+[data-theme="ocean"] .btn--primary {
+  background: linear-gradient(135deg, #52C7D8 0%, #1D74D8 100%);
+  box-shadow: 0 2px 12px rgba(82,199,216,0.4);
+}
+
+[data-theme="ocean"] .btn--primary:hover {
+  box-shadow: 0 6px 24px rgba(82,199,216,0.6);
+}
+
+/* Fix: gradient text on gradient bg = invisible. Use white→seafoam instead. */
+[data-theme="ocean"] .hero h1 em {
+  background: linear-gradient(135deg, #FFFFFF 0%, #AEEAF2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Fix: eyebrow and subheading contrast on the bright gradient */
+[data-theme="ocean"] .hero .eyebrow {
+  color: #AEEAF2;
+}
+
+[data-theme="ocean"] .hero__sub {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Add a subtle dark overlay at the content area so text always has contrast */
+[data-theme="ocean"] .hero__content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(11,41,66,0.35) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============================================================
    RESET & BASE
    ============================================================ */
 
@@ -392,6 +538,50 @@ p { color: inherit; }
 .nav__mobile a:hover {
   color: var(--color-gold);
 }
+
+/* Theme toggle pill */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  border-color: rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.08);
+}
+
+.theme-toggle__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.theme-toggle__dot--warm  { background: #E8B04B; }
+.theme-toggle__dot--teal  { background: #1B9AAA; }
+.theme-toggle__dot--ocean { background: #1D74D8; }
+
+/* Default (warm): warm dot active, others faded */
+.theme-toggle__dot--warm  { opacity: 1;   transform: scale(1.2); }
+.theme-toggle__dot--teal  { opacity: 0.35; transform: scale(1); }
+.theme-toggle__dot--ocean { opacity: 0.35; transform: scale(1); }
+
+/* Teal active */
+[data-theme="teal"] .theme-toggle__dot--warm  { opacity: 0.35; transform: scale(1); }
+[data-theme="teal"] .theme-toggle__dot--teal  { opacity: 1;    transform: scale(1.2); }
+[data-theme="teal"] .theme-toggle__dot--ocean { opacity: 0.35; transform: scale(1); }
+
+/* Ocean active */
+[data-theme="ocean"] .theme-toggle__dot--warm  { opacity: 0.35; transform: scale(1); }
+[data-theme="ocean"] .theme-toggle__dot--teal  { opacity: 0.35; transform: scale(1); }
+[data-theme="ocean"] .theme-toggle__dot--ocean { opacity: 1;    transform: scale(1.2); }
 
 @media (max-width: 820px) {
   .nav__links, .nav__cta .btn {

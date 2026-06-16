@@ -11,6 +11,47 @@ const BRAND = {
 };
 
 /* ============================================================
+   THEME TOGGLE
+   Cycles: Warm → Teal → OceanToSky → Warm …
+   Persists choice in localStorage so it survives page refresh.
+   ============================================================ */
+
+(function initThemeToggle() {
+  const html   = document.documentElement;
+  const btn    = document.getElementById('theme-toggle');
+  if (!btn) return;
+
+  const themes = [
+    { key: '',      label: 'Warm',       next: 'Switch to Teal theme' },
+    { key: 'teal',  label: 'Teal',       next: 'Switch to OceanToSky theme' },
+    { key: 'ocean', label: 'OceanToSky', next: 'Switch to Warm theme' },
+  ];
+
+  function applyTheme(key) {
+    if (key) {
+      html.setAttribute('data-theme', key);
+    } else {
+      html.removeAttribute('data-theme');
+    }
+    localStorage.setItem('lumio-theme', key);
+    const current = themes.find(t => t.key === key);
+    btn.setAttribute('aria-label', current.next);
+    btn.setAttribute('title', `Theme: ${current.label} — click to cycle`);
+  }
+
+  // Restore saved theme on load
+  const saved = localStorage.getItem('lumio-theme') || '';
+  applyTheme(saved);
+
+  btn.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme') || '';
+    const idx     = themes.findIndex(t => t.key === current);
+    const next    = themes[(idx + 1) % themes.length];
+    applyTheme(next.key);
+  });
+})();
+
+/* ============================================================
    STICKY HEADER
    ============================================================ */
 
